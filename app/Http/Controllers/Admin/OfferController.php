@@ -98,8 +98,9 @@ class OfferController extends Controller
 
         $categories = Category::all();
         $cards = \App\Models\Card::with('bank')->get();
+        $locations = \App\Models\Location::where('is_active', true)->get();
         $offerCards = $offer->cards->pluck('id')->toArray();
-        return view('admin.offers.edit', compact('offer', 'companies', 'categories', 'cards', 'offerCards'));
+        return view('admin.offers.edit', compact('offer', 'companies', 'categories', 'cards', 'locations', 'offerCards'));
     }
 
     public function update(Request $request, Offer $offer)
@@ -110,6 +111,7 @@ class OfferController extends Controller
             'title' => 'required|string|max:255',
             'company_id' => 'required|exists:companies,id',
             'category_id' => 'required|exists:categories,id',
+            'location_id' => 'required|exists:locations,id',
             'discount_type' => 'required|in:percentage,flat,bogo',
             'discount_value' => 'required|numeric',
             'cards' => 'nullable|array'

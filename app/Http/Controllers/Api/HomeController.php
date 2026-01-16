@@ -21,6 +21,7 @@ class HomeController extends Controller
             'privacy_policy' => $configs['privacy_policy'] ?? 'Sample Privacy Policy...',
             'terms_conditions' => $configs['terms_conditions'] ?? 'Sample Terms and Conditions...',
             'locations' => \App\Models\Location::where('is_active', true)->get(['id', 'name', 'slug']),
+            'banks' => \App\Models\Bank::all(['id', 'name']), // Basic list for filters
         ]);
     }
 
@@ -77,10 +78,10 @@ class HomeController extends Controller
         // 3. Dynamic Sections from Admin Panel
         $dbSections = HomeSection::where('is_active', true)
             ->with([
-                    'tiles' => function ($q) {
-                        $q->where('is_active', true);
-                    }
-                ])
+                'tiles' => function ($q) {
+                    $q->where('is_active', true);
+                }
+            ])
             ->orderBy('order')
             ->get();
 

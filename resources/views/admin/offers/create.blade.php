@@ -33,6 +33,15 @@
                 </div>
             </div>
 
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2">Location</label>
+                <select name="location_id" class="w-full border rounded px-3 py-2 bg-white">
+                    @foreach($locations as $l)
+                        <option value="{{ $l->id }}">{{ $l->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+
             <div class="grid grid-cols-2 gap-4 mb-6">
                 <div>
                     <label class="block text-gray-700 text-sm font-bold mb-2">Discount Type</label>
