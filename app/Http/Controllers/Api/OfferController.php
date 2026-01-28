@@ -10,12 +10,17 @@ class OfferController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Offer::active()->with(['company', 'category']);
+        $query = Offer::active()->with(['company', 'categories', 'cards', 'branches']);
 
         // Filter by Location
         $locationId = $request->header('X-Location-Id') ?: $request->location_id;
         if ($locationId) {
-            $query->where('location_id', $locationId);
+            $query->where(function ($q) use ($locationId) {
+                $q->where('location_id', $locationId)
+                    ->orWhereHas('branches', function ($bq) use ($locationId) {
+                        $bq->where('location_id', $locationId);
+                    });
+            });
         }
 
         // Search
@@ -31,7 +36,9 @@ class OfferController extends Controller
 
         // Filter by Category
         if ($request->filled('category_id')) {
-            $query->where('category_id', $request->category_id);
+            $query->whereHas('categories', function ($q) use ($request) {
+                $q->where('categories.id', $request->category_id);
+            });
         }
 
         // Trending
@@ -71,7 +78,7 @@ class OfferController extends Controller
 
     public function show($id)
     {
-        $offer = Offer::with(['company', 'category', 'cards.bank'])->findOrFail($id);
+        $offer = Offer::with(['company', 'categories', 'cards.bank', 'branches'])->findOrFail($id);
         return response()->json($offer);
     }
 }

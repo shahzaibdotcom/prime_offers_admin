@@ -39,6 +39,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::middleware('permission:manage-categories')->resource('categories', CategoryController::class);
         Route::middleware('permission:manage-cards')->resource('cards', CardController::class);
         Route::middleware('permission:manage-banks')->resource('banks', \App\Http\Controllers\Admin\BankController::class);
+        Route::middleware('permission:manage-companies')->resource('branches', \App\Http\Controllers\Admin\BranchController::class);
+        Route::get('companies/{company}/branches-list', [\App\Http\Controllers\Admin\CompanyController::class, 'getBranches'])->name('companies.branches-list');
         Route::middleware('permission:manage-home-sections')->group(function () {
             Route::resource('home-sections', \App\Http\Controllers\Admin\HomeSectionController::class);
             Route::post('home-sections/{homeSection}/tiles', [\App\Http\Controllers\Admin\HomeSectionController::class, 'addTile'])->name('home-sections.tiles.add');

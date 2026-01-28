@@ -43,6 +43,10 @@
                         class="block px-4 py-2 text-sm {{ request()->routeIs('admin.companies.*') ? 'bg-indigo-600 text-white rounded-lg shadow-sm font-bold' : 'text-gray-600 hover:bg-gray-100 rounded-lg hover:text-indigo-600' }}">
                         Merchants
                     </a>
+                    <a href="{{ route('admin.branches.index') }}"
+                        class="block px-4 py-2 text-sm {{ request()->routeIs('admin.branches.*') ? 'bg-indigo-600 text-white rounded-lg shadow-sm font-bold' : 'text-gray-600 hover:bg-gray-100 rounded-lg hover:text-indigo-600' }}">
+                        Branches
+                    </a>
                 @endif
 
                 @if($user->hasPermission('manage-categories'))

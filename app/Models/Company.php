@@ -30,4 +30,9 @@ class Company extends Model
     {
         return $this->belongsToMany(Admin::class, 'admin_company');
     }
+
+    public function branches()
+    {
+        return $this->hasMany(Branch::class);
+    }
 }

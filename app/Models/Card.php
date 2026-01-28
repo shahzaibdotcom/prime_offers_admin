@@ -23,6 +23,8 @@ class Card extends Model
 
     public function offers()
     {
-        return $this->belongsToMany(Offer::class, 'offer_cards');
+        return $this->belongsToMany(Offer::class, 'offer_cards')
+            ->withPivot('discount_type', 'discount_value')
+            ->withTimestamps();
     }
 }

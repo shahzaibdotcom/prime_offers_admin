@@ -12,7 +12,7 @@ class Offer extends Model
 
     protected $fillable = [
         'company_id',
-        'category_id',
+        // 'category_id', // Removed in favor of M:N relationship
         'title',
         'description',
         'discount_type',
@@ -43,14 +43,23 @@ class Offer extends Model
         return $this->belongsTo(Company::class);
     }
 
-    public function category()
+    public function categories()
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsToMany(Category::class, 'offer_categories');
     }
 
     public function cards()
     {
-        return $this->belongsToMany(Card::class, 'offer_cards');
+        return $this->belongsToMany(Card::class, 'offer_cards')
+            ->withPivot('discount_type', 'discount_value')
+            ->withTimestamps();
+    }
+
+    public function branches()
+    {
+        return $this->belongsToMany(Branch::class, 'offer_branches')
+            ->withPivot('discount_type', 'discount_value')
+            ->withTimestamps();
     }
 
     public function scopeActive(Builder $query)

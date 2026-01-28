@@ -106,4 +106,10 @@ class CompanyController extends Controller
         $company->delete();
         return back()->with('success', 'Company deleted.');
     }
+
+    public function getBranches(Company $company)
+    {
+        // Add RBAC check if needed
+        return response()->json($company->branches()->with('location')->get());
+    }
 }

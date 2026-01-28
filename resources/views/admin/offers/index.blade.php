@@ -47,6 +47,11 @@
                         </td>
                         <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                             <p class="text-gray-900 whitespace-no-wrap">{{ $offer->company->name ?? '-' }}</p>
+                            <div class="mt-1 flex flex-wrap gap-1">
+                                @foreach($offer->categories as $cat)
+                                    <span class="text-[10px] bg-gray-100 px-1 rounded text-gray-500">{{ $cat->name }}</span>
+                                @endforeach
+                            </div>
                         </td>
                         <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                             <span class="relative inline-block px-3 py-1 font-semibold text-green-900 leading-tight">
@@ -59,10 +64,12 @@
                             <span class="text-green-600 bg-green-100 px-2 py-1 rounded text-xs">Active</span>
                         </td>
                         <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm text-right">
-                            <a href="{{ route('admin.offers.edit', $offer) }}" class="text-indigo-600 hover:text-indigo-900 font-bold mr-3">Edit</a>
+                            <a href="{{ route('admin.offers.edit', $offer) }}"
+                                class="text-indigo-600 hover:text-indigo-900 font-bold mr-3">Edit</a>
                             <form action="{{ route('admin.offers.destroy', $offer) }}" method="POST" class="inline shadow-none">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="text-red-600 hover:text-red-900 font-bold" onclick="return confirm('Delete this offer?')">Delete</button>
+                                <button type="submit" class="text-red-600 hover:text-red-900 font-bold"
+                                    onclick="return confirm('Delete this offer?')">Delete</button>
                             </form>
                         </td>
                     </tr>

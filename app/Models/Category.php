@@ -17,6 +17,6 @@ class Category extends Model
 
     public function offers()
     {
-        return $this->hasMany(Offer::class);
+        return $this->belongsToMany(Offer::class, 'offer_categories');
     }
 }
